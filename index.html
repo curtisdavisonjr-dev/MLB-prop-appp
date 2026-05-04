@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MLB Prop App</title>
+
+<style>
+body {
+  background:#0b1f14;
+  color:white;
+  font-family:sans-serif;
+  padding:20px;
+}
+.card {
+  background:#132c1f;
+  padding:10px;
+  margin:10px 0;
+  border-radius:8px;
+}
+</style>
+
+</head>
+
+<body>
+
+<h1>⚾ MLB Teams (Live)</h1>
+<div id="teams">Loading...</div>
+
+<script>
+async function loadTeams() {
+  try {
+    const res = await fetch("https://statsapi.mlb.com/api/v1/teams?sportId=1");
+    const data = await res.json();
+
+    const container = document.getElementById("teams");
+    container.innerHTML = "";
+
+    data.teams.forEach(team => {
+      const div = document.createElement("div");
+      div.className = "card";
+      div.innerHTML = team.name;
+      container.appendChild(div);
+    });
+
+  } catch (err) {
+    document.getElementById("teams").innerHTML = "Error loading MLB data";
+  }
+}
+
+loadTeams();
+</script>
+
+</body>
+</html>
